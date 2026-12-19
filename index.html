@@ -711,6 +711,309 @@
             transform: translate(-50%, -8px) scale(1);
         }
 
+        /* ---------- 云端同步栏与弹窗 ---------- */
+        .cloud-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 6px;
+            padding: 4px 8px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, .24);
+            border: 1px solid rgba(255, 255, 255, .14);
+            font-size: 11px;
+            color: rgba(255, 255, 255, .86);
+        }
+
+        .cloud-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .cloud-badge {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .cloud-badge.offline {
+            background: rgba(255, 255, 255, .14);
+            color: rgba(255, 255, 255, .9);
+        }
+
+        .cloud-badge.online {
+            background: rgba(34, 197, 94, .22);
+            color: #bbf7d0;
+            border: 1px solid rgba(74, 222, 128, .35);
+        }
+
+        .cloud-badge.syncing {
+            background: rgba(250, 204, 21, .2);
+            color: #fef08a;
+            border: 1px solid rgba(250, 204, 21, .35);
+        }
+
+        .cloud-badge.error {
+            background: rgba(239, 68, 68, .25);
+            color: #fecaca;
+            border: 1px solid rgba(248, 113, 113, .4);
+        }
+
+        .cloud-text {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: rgba(255, 255, 255, .78);
+            font-size: 10.5px;
+        }
+
+        .cloud-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex: 0 0 auto;
+        }
+
+        .cloud-btn {
+            background: rgba(255, 255, 255, .14);
+            border: 1px solid rgba(255, 255, 255, .24);
+            color: #fff;
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all .15s;
+        }
+
+        .cloud-btn:active {
+            transform: scale(.96);
+        }
+
+        .cloud-btn.primary {
+            background: #fff;
+            color: #1e3a5f;
+            border-color: #fff;
+        }
+
+        .auth-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, .62);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 80;
+        }
+
+        .auth-backdrop.open {
+            display: flex;
+        }
+
+        .auth-modal {
+            width: 100%;
+            max-width: 390px;
+            background: #fff;
+            color: #111827;
+            border-radius: 18px;
+            padding: 18px 18px 16px;
+            box-shadow: 0 22px 48px rgba(0, 0, 0, .35);
+            max-height: 90dvh;
+            overflow-y: auto;
+        }
+
+        .auth-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .auth-modal h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #1e3a5f;
+        }
+
+        .auth-close {
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .auth-sub {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.55;
+            margin: 6px 0 12px;
+        }
+
+        .auth-mode-tabs {
+            display: flex;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 3px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .auth-mode-tab {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 6px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .auth-mode-tab.active {
+            background: #fff;
+            color: #1e3a5f;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, .12);
+        }
+
+        .auth-field {
+            margin-bottom: 10px;
+        }
+
+        .auth-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+
+        .auth-field input {
+            width: 100%;
+            height: 38px;
+            padding: 0 11px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 13.5px;
+            color: #0f172a;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .auth-field input:focus {
+            border-color: #2563eb;
+            background: #fff;
+        }
+
+        .auth-msg {
+            display: none;
+            font-size: 12px;
+            line-height: 1.55;
+            padding: 8px 10px;
+            border-radius: 9px;
+            margin-bottom: 10px;
+        }
+
+        .auth-msg.error {
+            display: block;
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .auth-msg.success {
+            display: block;
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .auth-msg.info {
+            display: block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+        .auth-extra {
+            display: flex;
+            justify-content: flex-end;
+            margin: -4px 0 10px;
+        }
+
+        .auth-link {
+            border: none;
+            background: transparent;
+            color: #2563eb;
+            font-size: 11.5px;
+            cursor: pointer;
+            padding: 2px 0;
+        }
+
+        .auth-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .auth-btn {
+            flex: 1;
+            height: 39px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        .auth-btn.primary {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            border-color: #1d4ed8;
+            color: #fff;
+        }
+
+        .auth-btn.danger {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #b91c1c;
+        }
+
+        .auth-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .auth-account-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 9px 11px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: #334155;
+            line-height: 1.6;
+        }
+
         @media (max-width: 380px) {
             .q {
                 font-size: 14.5px;
@@ -741,6 +1044,10 @@
             .btn-jump {
                 padding: 6px 7px;
             }
+
+            .cloud-text {
+                display: none;
+            }
         }
     </style>
 </head>
@@ -752,6 +1059,15 @@
             <div class="head-btns">
                 <button class="reset-btn" id="searchToggle" onclick="toggleSearch()">查题</button>
                 <button class="reset-btn" onclick="resetAll()">重置</button>
+            </div>
+        </div>
+        <div class="cloud-bar" id="cloudBar">
+            <div class="cloud-left">
+                <span class="cloud-badge offline" id="cloudBadge">☁️ 未登录云端</span>
+                <span class="cloud-text" id="cloudStatusText">仅本机保存 · 登录后电脑/手机自动同步</span>
+            </div>
+            <div class="cloud-actions" id="cloudActions">
+                <button class="cloud-btn primary" type="button" onclick="openAuthModal('login')">登录同步</button>
             </div>
         </div>
         <div class="bank-tabs" id="bankTabs">
@@ -806,6 +1122,62 @@
     </div>
 
     <div class="toast" id="toast"></div>
+
+    <!-- Supabase 云端同步 / 登录 / 注册 / 账号管理弹窗 -->
+    <div class="auth-backdrop" id="authModal" onclick="if(event.target===this) closeAuthModal()">
+        <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+            <div class="auth-head">
+                <h3 id="authModalTitle">☁️ 跨设备云端同步</h3>
+                <button class="auth-close" type="button" aria-label="关闭" onclick="closeAuthModal()">×</button>
+            </div>
+            <p class="auth-sub" id="authModalSub">使用个人邮箱登录（或首次注册），可把百问百答与业务一至五的「已掌握 / 未掌握」记录及当前题号加密保存至 Supabase 云端，在电脑与手机间无缝续学。</p>
+
+            <div class="auth-mode-tabs" id="authModeTabs">
+                <button class="auth-mode-tab active" data-mode="login" type="button" onclick="setAuthMode('login')">登录同步</button>
+                <button class="auth-mode-tab" data-mode="signup" type="button" onclick="setAuthMode('signup')">注册新账号</button>
+            </div>
+
+            <div class="auth-msg" id="authMsg"></div>
+
+            <div id="authAccountPanel" style="display:none;">
+                <div class="auth-account-card" id="authAccountInfo"></div>
+                <div class="auth-field">
+                    <label for="authNewPassword">修改登录密码（至少 6 位，留空则不修改）</label>
+                    <input type="password" id="authNewPassword" placeholder="输入新密码（至少 6 位）" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault();handleAuthSubmit();}">
+                </div>
+                <div class="auth-field">
+                    <label for="authConfirmNewPassword">确认新密码</label>
+                    <input type="password" id="authConfirmNewPassword" placeholder="再次输入新密码" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault();handleAuthSubmit();}">
+                </div>
+                <div class="auth-actions">
+                    <button class="auth-btn danger" type="button" onclick="logoutCloud()">退出云端登录</button>
+                    <button class="auth-btn primary" id="authChangePwdBtn" type="button" onclick="handleAuthSubmit()">保存新密码</button>
+                </div>
+            </div>
+
+            <div id="authCredFields">
+                <div class="auth-field">
+                    <label for="authEmail">邮箱 Email</label>
+                    <input type="email" id="authEmail" placeholder="例如：name@example.com" autocomplete="email" inputmode="email" onkeydown="if(event.key==='Enter'){event.preventDefault();handleAuthSubmit();}">
+                </div>
+                <div class="auth-field">
+                    <label for="authPassword">密码 Password</label>
+                    <input type="password" id="authPassword" placeholder="请输入密码（至少 6 位）" autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault();handleAuthSubmit();}">
+                </div>
+                <div class="auth-field" id="authSignupConfirmWrap" style="display:none;">
+                    <label for="authPasswordConfirm">确认密码</label>
+                    <input type="password" id="authPasswordConfirm" placeholder="请再次输入密码" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault();handleAuthSubmit();}">
+                </div>
+                <div class="auth-extra" id="authForgotWrap">
+                    <button class="auth-link" type="button" onclick="handleRecoverPassword()">忘记密码？发送重置邮件</button>
+                </div>
+                <div class="auth-actions">
+                    <button class="auth-btn" type="button" onclick="closeAuthModal()">暂不登录</button>
+                    <button class="auth-btn primary" id="authSubmitBtn" type="button" onclick="handleAuthSubmit()">登录并同步</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
         const BANKS = {
@@ -8400,6 +8772,10 @@
         };
 
         const NAV_KEY = 'lz_flash_nav_v2';
+        const SB_URL = 'https://ahkmhdsbrlyepskosysl.supabase.co';
+        const SB_KEY = 'sb_publishable_sVu5PcG6vCEdnGEw2hAXaA_Te010f_f';
+        const SESSION_KEY = 'lz_flash_sb_session_v1';
+        const SYNC_META_KEY = 'lz_flash_sb_meta_v1';
 
         let activeBank = 'tiku';
         let DATA = BANKS[activeBank].items;
@@ -8417,6 +8793,15 @@
         let shuffled = false;
         let shuffleOrder = null;
 
+        let cloudSession = null;
+        let syncMeta = { dirty: false, lastSyncedAt: null, resetBanks: {} };
+        let syncTimer = null;
+        let isSyncing = false;
+        let refreshPromise = null;
+        let authModalMode = 'login';
+        let lastCloudCheckMs = 0;
+        let localEditSeq = 0;
+
         /* ---------- 工具 ---------- */
         function esc(s) {
             return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -8426,24 +8811,148 @@
             return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
         }
 
+        function sanitizeStatusMap(raw, maxN) {
+            const clean = {};
+            if (!raw || typeof raw !== 'object') return clean;
+            Object.keys(raw).forEach(k => {
+                const n = parseInt(k, 10);
+                const val = raw[k];
+                if (!isNaN(n) && n >= 1 && n <= maxN && (val === 'mastered' || val === 'not')) {
+                    clean[n] = val;
+                }
+            });
+            return clean;
+        }
+
+        function sanitizeNavState(raw) {
+            const next = { activeBank: 'tiku', lastN: { bwd: 1, tiku: 1 } };
+            if (!raw || typeof raw !== 'object') return next;
+            if (raw.activeBank && BANKS[raw.activeBank]) {
+                next.activeBank = raw.activeBank;
+            }
+            if (raw.lastN && typeof raw.lastN === 'object') {
+                ['bwd', 'tiku'].forEach(bid => {
+                    const n = parseInt(raw.lastN[bid], 10);
+                    const maxN = BANKS[bid].items.length;
+                    if (!isNaN(n) && n >= 1 && n <= maxN) {
+                        next.lastN[bid] = n;
+                    }
+                });
+            }
+            return next;
+        }
+
+        function readBankStore(bankId) {
+            const bank = BANKS[bankId];
+            if (!bank) return {};
+            if (bankId === activeBank) {
+                return sanitizeStatusMap(statusMap, bank.items.length);
+            }
+            try {
+                const raw = JSON.parse(localStorage.getItem(bank.storeKey) || '{}');
+                return sanitizeStatusMap(raw, bank.items.length);
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function writeBankStore(bankId, mapObj) {
+            const bank = BANKS[bankId];
+            if (!bank) return;
+            const clean = sanitizeStatusMap(mapObj, bank.items.length);
+            if (bankId === activeBank) {
+                statusMap = clean;
+            }
+            try {
+                localStorage.setItem(bank.storeKey, JSON.stringify(clean));
+            } catch (e) { }
+        }
+
+        function mergeStatusMaps(cloudMap, localMap, maxN) {
+            return Object.assign(
+                {},
+                sanitizeStatusMap(cloudMap, maxN),
+                sanitizeStatusMap(localMap, maxN)
+            );
+        }
+
+        function hasAnyMarksInLocal() {
+            return Object.keys(readBankStore('bwd')).length > 0 || Object.keys(readBankStore('tiku')).length > 0;
+        }
+
+        function loadSyncMeta() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(SYNC_META_KEY) || 'null');
+                if (raw && typeof raw === 'object') {
+                    syncMeta.dirty = !!raw.dirty;
+                    syncMeta.lastSyncedAt = typeof raw.lastSyncedAt === 'string' ? raw.lastSyncedAt : null;
+                    syncMeta.resetBanks = (raw.resetBanks && typeof raw.resetBanks === 'object') ? raw.resetBanks : {};
+                }
+            } catch (e) { }
+        }
+
+        function saveSyncMeta() {
+            try {
+                localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta));
+            } catch (e) { }
+        }
+
+        function markCloudDirty(resetBankId) {
+            localEditSeq += 1;
+            syncMeta.dirty = true;
+            if (resetBankId) {
+                syncMeta.resetBanks = syncMeta.resetBanks || {};
+                syncMeta.resetBanks[resetBankId] = true;
+            }
+            saveSyncMeta();
+            if (cloudSession) {
+                scheduleCloudSync();
+            }
+        }
+
+        function clearCloudDirty(updatedAt) {
+            syncMeta.dirty = false;
+            syncMeta.resetBanks = {};
+            if (updatedAt) syncMeta.lastSyncedAt = updatedAt;
+            saveSyncMeta();
+        }
+
+        function loadSession() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+                if (raw && typeof raw === 'object' && raw.access_token && raw.user_id) {
+                    cloudSession = raw;
+                } else {
+                    cloudSession = null;
+                }
+            } catch (e) {
+                cloudSession = null;
+            }
+        }
+
+        function saveSession() {
+            try {
+                if (cloudSession) {
+                    localStorage.setItem(SESSION_KEY, JSON.stringify(cloudSession));
+                } else if (typeof localStorage.removeItem === 'function') {
+                    localStorage.removeItem(SESSION_KEY);
+                } else {
+                    localStorage.setItem(SESSION_KEY, '');
+                }
+            } catch (e) { }
+        }
+
         function loadNavState() {
             try {
                 const raw = JSON.parse(localStorage.getItem(NAV_KEY) || 'null');
-                if (raw && typeof raw === 'object') {
-                    if (raw.activeBank && BANKS[raw.activeBank]) {
-                        navState.activeBank = raw.activeBank;
-                    }
-                    if (raw.lastN && typeof raw.lastN === 'object') {
-                        navState.lastN = Object.assign({ bwd: 1, tiku: 1 }, raw.lastN);
-                    }
-                }
+                navState = sanitizeNavState(raw);
             } catch (e) { }
             activeBank = navState.activeBank;
             DATA = BANKS[activeBank].items;
             STORE_KEY = BANKS[activeBank].storeKey;
         }
 
-        function saveNavState() {
+        function saveNavState(skipCloud) {
             const cur = currentItem();
             if (cur) {
                 navState.lastN[activeBank] = cur.n;
@@ -8452,20 +8961,24 @@
             try {
                 localStorage.setItem(NAV_KEY, JSON.stringify(navState));
             } catch (e) { }
+            if (!skipCloud) markCloudDirty();
         }
 
         function loadStore() {
             try {
-                statusMap = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {};
+                statusMap = sanitizeStatusMap(JSON.parse(localStorage.getItem(STORE_KEY) || '{}'), DATA.length);
             } catch (e) {
                 statusMap = {};
             }
         }
 
-        function saveStore() {
+        function saveStore(skipCloud) {
             try {
                 localStorage.setItem(STORE_KEY, JSON.stringify(statusMap));
             } catch (e) { }
+            if (!skipCloud) {
+                markCloudDirty();
+            }
         }
 
         function toast(msg) {
@@ -8931,19 +9444,745 @@
 
         function resetAll() {
             if (!confirm('确定要清空当前题库所有“已掌握 / 未掌握”记录吗？')) return;
+            const bankCleared = activeBank;
             statusMap = {};
-            saveStore();
+            saveStore(true);
             pos = 0;
             showingBack = false;
             buildPool();
-            saveNavState();
+            saveNavState(true);
             renderCard();
             updateStats();
+            markCloudDirty(bankCleared);
             toast('当前题库进度已重置');
+        }
+
+        /* ---------- Supabase 云端同步与认证 ---------- */
+        function formatAccountLabel(email) {
+            const name = String(email || '').split('@')[0] || '已登录';
+            return name.length > 14 ? name.slice(0, 14) + '…' : name;
+        }
+
+        function formatClock(isoStr) {
+            if (!isoStr) return '';
+            try {
+                const d = new Date(isoStr);
+                if (isNaN(d.getTime())) return '';
+                return d.toLocaleTimeString('zh-CN', { hour12: false, hour: '2-digit', minute: '2-digit' });
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function renderCloudBar(state, detailText) {
+            const badge = document.getElementById('cloudBadge');
+            const textEl = document.getElementById('cloudStatusText');
+            const actionsEl = document.getElementById('cloudActions');
+            if (!badge || !textEl || !actionsEl) return;
+
+            if (!cloudSession) {
+                badge.className = 'cloud-badge offline';
+                badge.textContent = '☁️ 未登录云端';
+                textEl.textContent = detailText || '仅本机保存 · 登录后电脑/手机自动同步';
+                actionsEl.innerHTML = '<button class="cloud-btn primary" type="button" onclick="openAuthModal(\'login\')">登录同步</button>';
+                return;
+            }
+
+            const label = formatAccountLabel(cloudSession.email);
+            if (state === 'syncing') {
+                badge.className = 'cloud-badge syncing';
+                badge.textContent = '⏳ 同步中';
+            } else if (state === 'error') {
+                badge.className = 'cloud-badge error';
+                badge.textContent = '⚠️ 同步异常';
+            } else {
+                badge.className = 'cloud-badge online';
+                badge.textContent = '✓ ' + label;
+            }
+
+            if (detailText) {
+                textEl.textContent = detailText;
+            } else if (syncMeta.dirty) {
+                textEl.textContent = '有本地进度待上传云端...';
+            } else if (syncMeta.lastSyncedAt) {
+                textEl.textContent = '云端已同步 ' + formatClock(syncMeta.lastSyncedAt);
+            } else {
+                textEl.textContent = '云端已连接 · 电脑/手机自动同步';
+            }
+
+            actionsEl.innerHTML =
+                '<button class="cloud-btn" type="button" onclick="manualSyncNow()">同步</button>' +
+                '<button class="cloud-btn" type="button" onclick="openAuthModal(\'account\')">账号</button>';
+        }
+
+        function setAuthMsg(text, type) {
+            const el = document.getElementById('authMsg');
+            if (!el) return;
+            if (!text) {
+                el.className = 'auth-msg';
+                el.textContent = '';
+                return;
+            }
+            el.className = 'auth-msg ' + (type || 'error');
+            el.textContent = text;
+        }
+
+        function formatAuthError(raw) {
+            const msg = String(raw || '');
+            const lower = msg.toLowerCase();
+            if (lower.includes('invalid login credentials') || lower.includes('invalid_grant')) {
+                return '邮箱或密码错误，请核对后重试';
+            }
+            if (lower.includes('email not confirmed')) {
+                return '该邮箱尚未完成验证，请先去邮箱点击确认链接';
+            }
+            if (lower.includes('already registered') || lower.includes('already been registered')) {
+                return '该邮箱已经注册，请切换回「登录同步」直接登录';
+            }
+            if (lower.includes('at least 6')) {
+                return '密码长度至少需要 6 位';
+            }
+            if (lower.includes('rate limit') || lower.includes('security purposes')) {
+                return '请求过于频繁，请稍等一分钟后再试';
+            }
+            if (lower.includes('unable to validate email') || lower.includes('invalid format')) {
+                return '请输入有效的邮箱地址';
+            }
+            if (lower.includes('failed to fetch') || lower.includes('network')) {
+                return '网络连接失败，请检查网络后重试';
+            }
+            return msg || '操作失败，请稍后重试';
+        }
+
+        function getRedirectTo() {
+            try {
+                if (typeof window !== 'undefined' && window.location && /^https?:$/.test(window.location.protocol)) {
+                    return window.location.origin + window.location.pathname;
+                }
+            } catch (e) { }
+            return null;
+        }
+
+        function setAuthMode(mode) {
+            authModalMode = mode;
+            setAuthMsg('');
+            const isAccount = mode === 'account';
+            const tabs = document.getElementById('authModeTabs');
+            const accountPanel = document.getElementById('authAccountPanel');
+            const credFields = document.getElementById('authCredFields');
+            const confirmWrap = document.getElementById('authSignupConfirmWrap');
+            const forgotWrap = document.getElementById('authForgotWrap');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            const subEl = document.getElementById('authModalSub');
+            const pwdInput = document.getElementById('authPassword');
+
+            if (tabs) {
+                tabs.style.display = isAccount ? 'none' : 'flex';
+                tabs.querySelectorAll('.auth-mode-tab').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.mode === mode);
+                });
+            }
+            if (accountPanel) accountPanel.style.display = isAccount ? 'block' : 'none';
+            if (credFields) credFields.style.display = isAccount ? 'none' : 'block';
+
+            if (isAccount && cloudSession) {
+                const infoEl = document.getElementById('authAccountInfo');
+                const bwdCnt = Object.keys(readBankStore('bwd')).length;
+                const tikuCnt = Object.keys(readBankStore('tiku')).length;
+                if (infoEl) {
+                    infoEl.innerHTML =
+                        '<div>当前账号：<strong>' + esc(cloudSession.email || cloudSession.user_id) + '</strong></div>' +
+                        '<div>本地已同步标记：百问百答 ' + bwdCnt + ' 题 · 业务一至五 ' + tikuCnt + ' 题</div>';
+                }
+                if (subEl) subEl.textContent = '已开启 Supabase 云端同步，可修改账号密码或安全退出登录。';
+                const p1 = document.getElementById('authNewPassword');
+                const p2 = document.getElementById('authConfirmNewPassword');
+                if (p1) p1.value = '';
+                if (p2) p2.value = '';
+                return;
+            }
+
+            if (confirmWrap) confirmWrap.style.display = mode === 'signup' ? 'block' : 'none';
+            if (forgotWrap) forgotWrap.style.display = mode === 'login' ? 'flex' : 'none';
+            if (pwdInput) pwdInput.setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
+            if (submitBtn) submitBtn.textContent = mode === 'signup' ? '注册账号' : '登录并同步';
+            if (subEl) {
+                subEl.textContent = mode === 'signup'
+                    ? '输入个人邮箱并设置至少 6 位密码，即可开启计算机与手机之间的云端同步。'
+                    : '登录同一 Supabase 账号，在电脑与手机之间自动同步「已掌握 / 未掌握」记录与当前题号。';
+            }
+        }
+
+        function openAuthModal(mode) {
+            const modal = document.getElementById('authModal');
+            if (!modal) return;
+            const targetMode = (cloudSession && !mode) ? 'account' : (mode || 'login');
+            setAuthMode(targetMode);
+            modal.classList.add('open');
+            setTimeout(() => {
+                if (targetMode === 'account') {
+                    const p = document.getElementById('authNewPassword');
+                    p && p.focus && p.focus();
+                } else {
+                    const em = document.getElementById('authEmail');
+                    em && em.focus && em.focus();
+                }
+            }, 30);
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('authModal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        async function ensureValidToken(forceRefresh) {
+            if (!cloudSession) return null;
+            const nowSec = Math.floor(Date.now() / 1000);
+            if (!forceRefresh && cloudSession.access_token && (!cloudSession.expires_at || cloudSession.expires_at - nowSec > 60)) {
+                return cloudSession.access_token;
+            }
+            if (!cloudSession.refresh_token) {
+                cloudSession = null;
+                saveSession();
+                renderCloudBar('error', '登录已过期，请重新登录');
+                return null;
+            }
+            if (refreshPromise) return refreshPromise;
+            refreshPromise = (async () => {
+                try {
+                    const resp = await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`, {
+                        method: 'POST',
+                        headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ refresh_token: cloudSession.refresh_token })
+                    });
+                    const data = await resp.json().catch(() => ({}));
+                    if (!resp.ok || !data.access_token) {
+                        if (resp.status === 400 || resp.status === 401) {
+                            cloudSession = null;
+                            saveSession();
+                            renderCloudBar('offline', '登录状态已失效，请重新登录');
+                        }
+                        return null;
+                    }
+                    cloudSession.access_token = data.access_token;
+                    cloudSession.refresh_token = data.refresh_token || cloudSession.refresh_token;
+                    cloudSession.expires_at = Math.floor(Date.now() / 1000) + (data.expires_in || 3600);
+                    if (data.user && data.user.email) cloudSession.email = data.user.email;
+                    saveSession();
+                    return cloudSession.access_token;
+                } catch (e) {
+                    return null;
+                } finally {
+                    refreshPromise = null;
+                }
+            })();
+            return refreshPromise;
+        }
+
+        async function supabaseFetch(path, options) {
+            if (typeof fetch !== 'function') {
+                throw new Error('当前环境不支持网络请求');
+            }
+            let token = await ensureValidToken(false);
+            if (!token) return { resp: null, unauth: true };
+            const makeReq = (tk) => fetch(`${SB_URL}${path}`, Object.assign({}, options, {
+                headers: Object.assign({
+                    'apikey': SB_KEY,
+                    'Authorization': 'Bearer ' + tk
+                }, (options && options.headers) || {})
+            }));
+            let resp = await makeReq(token);
+            if (resp.status === 401 && !(options && options.keepalive)) {
+                token = await ensureValidToken(true);
+                if (!token) return { resp: null, unauth: true };
+                resp = await makeReq(token);
+            }
+            return { resp, unauth: false };
+        }
+
+        async function pullCloudProgress() {
+            if (!cloudSession) return null;
+            const path = `/rest/v1/lawyer_flashcard_progress?user_id=eq.${encodeURIComponent(cloudSession.user_id)}&select=bwd_status,tiku_status,nav_state,updated_at`;
+            const { resp, unauth } = await supabaseFetch(path, { method: 'GET' });
+            if (unauth) throw new Error('离线或登录已失效');
+            if (!resp.ok) throw new Error('拉取云端数据失败 (' + resp.status + ')');
+            const rows = await resp.json();
+            return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+        }
+
+        function applyCloudPayload(row, opts) {
+            const o = Object.assign({ mergeLocal: false, preferLocalNav: false, jumpToNav: true }, opts || {});
+            const prevBank = activeBank;
+            const prevItem = currentItem();
+            const prevN = prevItem ? prevItem.n : null;
+
+            const cloudBwd = sanitizeStatusMap(row && row.bwd_status, BANKS.bwd.items.length);
+            const cloudTiku = sanitizeStatusMap(row && row.tiku_status, BANKS.tiku.items.length);
+            const localBwd = readBankStore('bwd');
+            const localTiku = readBankStore('tiku');
+
+            const nextBwd = o.mergeLocal
+                ? ((syncMeta.resetBanks && syncMeta.resetBanks.bwd) ? localBwd : mergeStatusMaps(cloudBwd, localBwd, BANKS.bwd.items.length))
+                : cloudBwd;
+            const nextTiku = o.mergeLocal
+                ? ((syncMeta.resetBanks && syncMeta.resetBanks.tiku) ? localTiku : mergeStatusMaps(cloudTiku, localTiku, BANKS.tiku.items.length))
+                : cloudTiku;
+
+            writeBankStore('bwd', nextBwd);
+            writeBankStore('tiku', nextTiku);
+
+            if (!o.preferLocalNav && row && row.nav_state) {
+                navState = sanitizeNavState(row.nav_state);
+            } else {
+                saveNavState(true);
+            }
+            try {
+                localStorage.setItem(NAV_KEY, JSON.stringify(navState));
+            } catch (e) { }
+
+            if (o.jumpToNav) {
+                if (navState.activeBank !== prevBank) {
+                    activeBank = navState.activeBank;
+                    DATA = BANKS[activeBank].items;
+                    STORE_KEY = BANKS[activeBank].storeKey;
+                    filterStatus = 'all';
+                    filterCat = '全部';
+                    searchQuery = '';
+                    shuffled = false;
+                    shuffleOrder = null;
+                    showingBack = false;
+                    const si = document.getElementById('searchInput');
+                    if (si) si.value = '';
+                    const shBtn = document.getElementById('shuffleBtn');
+                    if (shBtn) shBtn.classList.remove('active');
+                    const sc = document.getElementById('statusChips');
+                    if (sc) {
+                        sc.querySelectorAll('.chip[data-status]').forEach((b, idx) => {
+                            b.classList.toggle('active', idx === 0);
+                        });
+                    }
+                    loadStore();
+                    syncBankUI();
+                    initChips();
+                    buildPool();
+                    restoreLastPos();
+                } else {
+                    loadStore();
+                    buildPool();
+                    if (navState.lastN[activeBank] && navState.lastN[activeBank] !== prevN) {
+                        restoreLastPos();
+                        showingBack = false;
+                    }
+                }
+            } else {
+                loadStore();
+                buildPool();
+            }
+            renderCard();
+            updateStats();
+        }
+
+        async function pushCloudProgress(keepalive) {
+            if (!cloudSession) return false;
+            if (isSyncing && !keepalive) {
+                scheduleCloudSync();
+                return false;
+            }
+            isSyncing = true;
+            const sentSeq = localEditSeq;
+            if (!keepalive) renderCloudBar('syncing', '正在上传进度与当前题号...');
+            try {
+                const cur = currentItem();
+                if (cur) navState.lastN[activeBank] = cur.n;
+                navState.activeBank = activeBank;
+                const payload = {
+                    user_id: cloudSession.user_id,
+                    bwd_status: readBankStore('bwd'),
+                    tiku_status: readBankStore('tiku'),
+                    nav_state: sanitizeNavState(navState)
+                };
+                const { resp, unauth } = await supabaseFetch('/rest/v1/lawyer_flashcard_progress?on_conflict=user_id', {
+                    method: 'POST',
+                    keepalive: !!keepalive,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Prefer': keepalive ? 'resolution=merge-duplicates,return=minimal' : 'resolution=merge-duplicates,return=representation'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (unauth) return false;
+                if (!resp.ok) {
+                    const errTxt = await resp.text().catch(() => '');
+                    throw new Error(errTxt || ('HTTP ' + resp.status));
+                }
+                let updatedAt = new Date().toISOString();
+                if (!keepalive) {
+                    const rows = await resp.json().catch(() => []);
+                    if (Array.isArray(rows) && rows[0] && rows[0].updated_at) {
+                        updatedAt = rows[0].updated_at;
+                    }
+                }
+                lastCloudCheckMs = Date.now();
+                if (localEditSeq === sentSeq) {
+                    clearCloudDirty(updatedAt);
+                    if (!keepalive) renderCloudBar('online');
+                } else {
+                    syncMeta.lastSyncedAt = updatedAt;
+                    saveSyncMeta();
+                    if (!keepalive) scheduleCloudSync();
+                }
+                return true;
+            } catch (e) {
+                if (!keepalive) renderCloudBar('error', '网络离线，进度已保在本机（联网点同步）');
+                return false;
+            } finally {
+                isSyncing = false;
+            }
+        }
+
+        function scheduleCloudSync() {
+            if (!cloudSession) return;
+            renderCloudBar('syncing', '检测到改动，即将同步到云端...');
+            if (syncTimer) clearTimeout(syncTimer);
+            syncTimer = setTimeout(() => {
+                syncTimer = null;
+                return pushCloudProgress(false);
+            }, 800);
+        }
+
+        async function manualSyncNow() {
+            if (!cloudSession) {
+                openAuthModal('login');
+                return;
+            }
+            if (syncTimer) {
+                clearTimeout(syncTimer);
+                syncTimer = null;
+            }
+            renderCloudBar('syncing', '正在双向校准云端进度...');
+            try {
+                const row = await pullCloudProgress();
+                lastCloudCheckMs = Date.now();
+                if (syncMeta.dirty) {
+                    if (row) {
+                        applyCloudPayload(row, { mergeLocal: true, preferLocalNav: true, jumpToNav: false });
+                    }
+                    const ok = await pushCloudProgress(false);
+                    if (ok) toast('已将本机最新进度同步到云端');
+                } else if (row) {
+                    const changed = !syncMeta.lastSyncedAt || row.updated_at !== syncMeta.lastSyncedAt;
+                    if (changed) {
+                        applyCloudPayload(row, { mergeLocal: false, preferLocalNav: false, jumpToNav: true });
+                        if (row.updated_at) {
+                            syncMeta.lastSyncedAt = row.updated_at;
+                            saveSyncMeta();
+                        }
+                        toast('已从云端拉取最新进度');
+                    } else {
+                        toast('当前已是云端最新进度');
+                    }
+                    renderCloudBar('online');
+                } else {
+                    const ok = await pushCloudProgress(false);
+                    if (ok) toast('已创建云端备份');
+                }
+            } catch (e) {
+                renderCloudBar('error', e.message || '同步失败，本机记录安全保留');
+                toast('网络异常，本机进度已保留');
+            }
+        }
+
+        async function handleRecoverPassword() {
+            const emailEl = document.getElementById('authEmail');
+            const email = ((emailEl && emailEl.value) || '').trim();
+            if (!email || !email.includes('@')) {
+                setAuthMsg('请先输入您注册时使用的邮箱地址，再点击忘记密码', 'error');
+                return;
+            }
+            setAuthMsg('正在发送密码重置邮件...', 'info');
+            try {
+                const redirectTo = getRedirectTo();
+                const qp = redirectTo ? ('?redirect_to=' + encodeURIComponent(redirectTo)) : '';
+                const resp = await fetch(`${SB_URL}/auth/v1/recover${qp}`, {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await resp.json().catch(() => ({}));
+                if (!resp.ok) {
+                    throw new Error(formatAuthError(data.msg || data.error_description || data.message || ('HTTP ' + resp.status)));
+                }
+                setAuthMsg('密码重置邮件已发送，请查收邮箱并按邮件指引重置密码。', 'success');
+            } catch (e) {
+                setAuthMsg(formatAuthError(e.message), 'error');
+            }
+        }
+
+        async function handleAuthSubmit() {
+            const submitBtn = document.getElementById('authSubmitBtn');
+            const pwdBtn = document.getElementById('authChangePwdBtn');
+            if (submitBtn) submitBtn.disabled = true;
+            if (pwdBtn) pwdBtn.disabled = true;
+            setAuthMsg('');
+            try {
+                if (authModalMode === 'account') {
+                    const p1 = (document.getElementById('authNewPassword').value || '');
+                    const p2 = (document.getElementById('authConfirmNewPassword').value || '');
+                    if (!p1) {
+                        closeAuthModal();
+                        return;
+                    }
+                    if (p1.length < 6) {
+                        setAuthMsg('新密码长度至少需要 6 位', 'error');
+                        return;
+                    }
+                    if (p1 !== p2) {
+                        setAuthMsg('两次输入的新密码不一致', 'error');
+                        return;
+                    }
+                    const { resp, unauth } = await supabaseFetch('/auth/v1/user', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ password: p1 })
+                    });
+                    if (unauth) {
+                        setAuthMsg('登录状态已失效，请退出后重新登录', 'error');
+                        return;
+                    }
+                    const data = await resp.json().catch(() => ({}));
+                    if (!resp.ok) {
+                        throw new Error(formatAuthError(data.msg || data.error_description || data.message));
+                    }
+                    setAuthMsg('密码修改成功！下次请使用新密码登录。', 'success');
+                    setTimeout(closeAuthModal, 900);
+                    return;
+                }
+
+                const email = ((document.getElementById('authEmail').value) || '').trim();
+                const password = (document.getElementById('authPassword').value) || '';
+                if (!email || !email.includes('@')) {
+                    setAuthMsg('请输入有效的邮箱地址', 'error');
+                    return;
+                }
+                if (!password || password.length < 6) {
+                    setAuthMsg('密码长度至少需要 6 位', 'error');
+                    return;
+                }
+
+                if (authModalMode === 'signup') {
+                    const confirmPwd = (document.getElementById('authPasswordConfirm').value) || '';
+                    if (password !== confirmPwd) {
+                        setAuthMsg('两次输入的密码不一致', 'error');
+                        return;
+                    }
+                    const redirectTo = getRedirectTo();
+                    const qp = redirectTo ? ('?redirect_to=' + encodeURIComponent(redirectTo)) : '';
+                    const resp = await fetch(`${SB_URL}/auth/v1/signup${qp}`, {
+                        method: 'POST',
+                        headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+                    const data = await resp.json().catch(() => ({}));
+                    if (!resp.ok) {
+                        throw new Error(formatAuthError(data.msg || data.error_description || data.message || ('HTTP ' + resp.status)));
+                    }
+                    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+                        setAuthMsg('该邮箱已经注册，请切换回「登录同步」直接登录。', 'info');
+                        return;
+                    }
+                    if (!data.access_token || !data.user) {
+                        setAuthMsg('注册邮件已发送！请先到邮箱点击验证链接激活账号，然后切换回「登录同步」登录。', 'success');
+                        return;
+                    }
+                    cloudSession = {
+                        access_token: data.access_token,
+                        refresh_token: data.refresh_token,
+                        expires_at: Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
+                        user_id: data.user.id,
+                        email: data.user.email || email
+                    };
+                    saveSession();
+                    await pushCloudProgress(false);
+                    closeAuthModal();
+                    toast('注册并开启云端同步成功');
+                    return;
+                }
+
+                const resp = await fetch(`${SB_URL}/auth/v1/token?grant_type=password`, {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await resp.json().catch(() => ({}));
+                if (!resp.ok || !data.access_token || !data.user) {
+                    throw new Error(formatAuthError(data.error_description || data.msg || data.message));
+                }
+
+                const hadLocalMarks = hasAnyMarksInLocal();
+                cloudSession = {
+                    access_token: data.access_token,
+                    refresh_token: data.refresh_token,
+                    expires_at: Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
+                    user_id: data.user.id,
+                    email: data.user.email || email
+                };
+                saveSession();
+                renderCloudBar('syncing', '登录成功，正在拉取云端进度...');
+
+                const row = await pullCloudProgress();
+                lastCloudCheckMs = Date.now();
+                if (row) {
+                    if (hadLocalMarks) {
+                        applyCloudPayload(row, { mergeLocal: true, preferLocalNav: true, jumpToNav: true });
+                        await pushCloudProgress(false);
+                    } else {
+                        applyCloudPayload(row, { mergeLocal: false, preferLocalNav: false, jumpToNav: true });
+                        clearCloudDirty(row.updated_at || new Date().toISOString());
+                        renderCloudBar('online');
+                    }
+                } else {
+                    await pushCloudProgress(false);
+                }
+                closeAuthModal();
+                toast('云端同步已连接');
+            } catch (e) {
+                setAuthMsg(formatAuthError(e.message), 'error');
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+                if (pwdBtn) pwdBtn.disabled = false;
+            }
+        }
+
+        function logoutCloud() {
+            if (!confirm('退出云端登录将清空本机暂存状态（云端进度安全保留，重新登录即可恢复），避免跨账号混淆。确定退出吗？')) {
+                return;
+            }
+            if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+            const oldToken = cloudSession && cloudSession.access_token;
+            cloudSession = null;
+            syncMeta = { dirty: false, lastSyncedAt: null, resetBanks: {} };
+            saveSession();
+            saveSyncMeta();
+            if (oldToken && typeof fetch === 'function') {
+                fetch(`${SB_URL}/auth/v1/logout`, {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + oldToken }
+                }).catch(() => {});
+            }
+            writeBankStore('bwd', {});
+            writeBankStore('tiku', {});
+            navState = { activeBank: 'tiku', lastN: { bwd: 1, tiku: 1 } };
+            try { localStorage.setItem(NAV_KEY, JSON.stringify(navState)); } catch (e) { }
+            filterStatus = 'all';
+            filterCat = '全部';
+            searchQuery = '';
+            shuffled = false;
+            shuffleOrder = null;
+            showingBack = false;
+            activeBank = 'tiku';
+            DATA = BANKS[activeBank].items;
+            STORE_KEY = BANKS[activeBank].storeKey;
+            statusMap = {};
+            const si = document.getElementById('searchInput');
+            if (si) si.value = '';
+            const shBtn = document.getElementById('shuffleBtn');
+            if (shBtn) shBtn.classList.remove('active');
+            const sc = document.getElementById('statusChips');
+            if (sc) sc.querySelectorAll('.chip[data-status]').forEach((b, idx) => b.classList.toggle('active', idx === 0));
+            syncBankUI();
+            initChips();
+            buildPool();
+            restoreLastPos();
+            renderCard();
+            updateStats();
+            renderCloudBar();
+            closeAuthModal();
+            toast('已退出云端登录');
+        }
+
+        async function parseAuthHashCallback() {
+            try {
+                if (typeof window === 'undefined' || !window.location || !window.location.hash) return false;
+                const hash = window.location.hash;
+                if (!hash.includes('access_token=') && !hash.includes('error=')) return false;
+                const params = new URLSearchParams(hash.slice(1));
+                const errDesc = params.get('error_description') || params.get('error');
+                if (window.history && typeof window.history.replaceState === 'function') {
+                    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+                if (errDesc) {
+                    toast('邮箱验证失败：' + formatAuthError(errDesc));
+                    return false;
+                }
+                const accessToken = params.get('access_token');
+                const refreshToken = params.get('refresh_token');
+                const expiresIn = parseInt(params.get('expires_in') || '3600', 10);
+                const type = params.get('type') || '';
+                if (!accessToken || typeof fetch !== 'function') return false;
+
+                const resp = await fetch(`${SB_URL}/auth/v1/user`, {
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + accessToken }
+                });
+                const user = await resp.json().catch(() => ({}));
+                if (!resp.ok || !user.id) return false;
+
+                cloudSession = {
+                    access_token: accessToken,
+                    refresh_token: refreshToken || '',
+                    expires_at: Math.floor(Date.now() / 1000) + (isNaN(expiresIn) ? 3600 : expiresIn),
+                    user_id: user.id,
+                    email: user.email || ''
+                };
+                saveSession();
+                if (type === 'recovery') {
+                    openAuthModal('account');
+                    setAuthMsg('邮箱验证通过，请在下方设置新密码。', 'success');
+                } else {
+                    toast('邮箱激活成功，已自动登录云端');
+                }
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        async function syncFromCloudOnInit() {
+            await parseAuthHashCallback();
+            if (!cloudSession) {
+                renderCloudBar();
+                return;
+            }
+            renderCloudBar('syncing', '正在同步云端进度...');
+            try {
+                const row = await pullCloudProgress();
+                lastCloudCheckMs = Date.now();
+                if (syncMeta.dirty) {
+                    if (row) {
+                        applyCloudPayload(row, { mergeLocal: true, preferLocalNav: true, jumpToNav: false });
+                    }
+                    await pushCloudProgress(false);
+                } else if (row) {
+                    const changed = !syncMeta.lastSyncedAt || row.updated_at !== syncMeta.lastSyncedAt;
+                    if (changed) {
+                        applyCloudPayload(row, { mergeLocal: false, preferLocalNav: false, jumpToNav: true });
+                    }
+                    clearCloudDirty(row.updated_at || new Date().toISOString());
+                    renderCloudBar('online');
+                } else {
+                    await pushCloudProgress(false);
+                }
+            } catch (e) {
+                renderCloudBar('error', '离线模式 · 本机进度安全保留');
+            }
         }
 
         /* ---------- 键盘 ---------- */
         document.addEventListener('keydown', e => {
+            const modalOpen = document.getElementById('authModal') && document.getElementById('authModal').classList.contains('open');
+            if (modalOpen) {
+                if (e.key === 'Escape') closeAuthModal();
+                return;
+            }
             const tag = document.activeElement && document.activeElement.tagName;
             if (tag === 'INPUT' || tag === 'TEXTAREA') {
                 if (e.key === 'Escape') document.activeElement.blur();
@@ -8956,7 +10195,30 @@
             else if (e.key === '2') mark('mastered');
         });
 
+        window.addEventListener('pagehide', () => {
+            if (cloudSession && syncMeta.dirty) {
+                pushCloudProgress(true);
+            }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (!cloudSession) return;
+            if (document.visibilityState === 'hidden') {
+                if (syncMeta.dirty) pushCloudProgress(true);
+                return;
+            }
+            if (document.visibilityState === 'visible' && !isSyncing) {
+                if (syncMeta.dirty) {
+                    pushCloudProgress(false);
+                } else if (Date.now() - lastCloudCheckMs > 15000) {
+                    syncFromCloudOnInit();
+                }
+            }
+        });
+
         /* ---------- 启动 ---------- */
+        loadSyncMeta();
+        loadSession();
         loadNavState();
         loadStore();
         syncBankUI();
@@ -8965,6 +10227,8 @@
         restoreLastPos();
         renderCard();
         updateStats();
+        renderCloudBar();
+        syncFromCloudOnInit();
         document.getElementById('card').addEventListener('scroll', updateMoreHint, { passive: true });
         window.addEventListener('resize', updateMoreHint);
     </script>
