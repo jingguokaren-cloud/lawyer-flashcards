@@ -40,6 +40,12 @@
             overflow: hidden;
             overflow-x: hidden;
             padding: 0 12px;
+            transition: max-width .22s ease, padding .22s ease;
+        }
+
+        body.is-desktop {
+            max-width: min(1140px, 94vw);
+            padding: 0 24px;
         }
 
         /* ---------- 顶部 ---------- */
@@ -67,6 +73,39 @@
             display: flex;
             align-items: center;
             gap: 6px;
+        }
+
+        .view-switch {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(15, 23, 42, .26);
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 12px;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .view-opt {
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, .78);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 7px;
+            border-radius: 9px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all .15s;
+        }
+
+        .view-opt.active {
+            background: #fff;
+            color: #1e3a5f;
+            font-weight: 700;
+        }
+
+        .view-cycle-btn {
+            display: none;
         }
 
         .reset-btn {
@@ -1014,6 +1053,106 @@
             line-height: 1.6;
         }
 
+        .back-main {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .back-side {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+            min-width: 0;
+        }
+
+        .back-side .terms,
+        .back-side .basis {
+            margin-top: 0;
+        }
+
+        body.is-desktop .chips {
+            flex-wrap: wrap;
+            overflow-x: visible;
+            padding: 6px 2px 7px;
+        }
+
+        body.is-desktop .card {
+            padding: 20px 26px 20px;
+            border-radius: 20px;
+        }
+
+        body.is-desktop .q {
+            font-size: 17px;
+            line-height: 1.78;
+        }
+
+        body.is-desktop .q.dim {
+            font-size: 13.5px;
+            padding-bottom: 11px;
+            margin-bottom: 13px;
+        }
+
+        body.is-desktop .a-text {
+            font-size: 16.5px;
+            line-height: 2.0;
+        }
+
+        body.is-desktop .exp p {
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        body.is-desktop .terms-item {
+            font-size: 13.5px;
+            line-height: 1.75;
+        }
+
+        @media (min-width: 720px) {
+            body.is-desktop .body.back-split {
+                display: grid;
+                grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+                gap: 22px;
+                align-items: start;
+            }
+
+            body.is-desktop .back-side {
+                margin-top: 0;
+            }
+
+            body.is-desktop .actions {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 0 calc(12px + env(safe-area-inset-bottom));
+            }
+
+            body.is-desktop .mark-row {
+                flex: 0 0 270px;
+            }
+
+            body.is-desktop .nav-row {
+                flex: 1;
+                margin-top: 0;
+            }
+
+            body.is-desktop .btn-no,
+            body.is-desktop .btn-yes {
+                padding: 10px 0;
+            }
+        }
+
+        @media (max-width: 599px) {
+            .view-switch {
+                display: none;
+            }
+
+            .view-cycle-btn {
+                display: inline-block;
+            }
+        }
+
         @media (max-width: 380px) {
             .q {
                 font-size: 14.5px;
@@ -1024,7 +1163,15 @@
             }
 
             header h1 {
-                font-size: .95em;
+                font-size: .91em;
+            }
+
+            .head-btns {
+                gap: 4px;
+            }
+
+            .reset-btn {
+                padding: 4px 7px;
             }
 
             .bank-tab {
@@ -1057,6 +1204,12 @@
         <div class="title-row">
             <h1 id="bankTitle">面试考核题库 · 业务一至五</h1>
             <div class="head-btns">
+                <div class="view-switch" id="viewSwitch" role="group" aria-label="视图宽度切换">
+                    <button class="view-opt active" data-vmode="auto" type="button" onclick="setViewMode('auto')">自适应</button>
+                    <button class="view-opt" data-vmode="desktop" type="button" onclick="setViewMode('desktop')">电脑</button>
+                    <button class="view-opt" data-vmode="mobile" type="button" onclick="setViewMode('mobile')">手机</button>
+                </div>
+                <button class="reset-btn view-cycle-btn" id="viewCycleBtn" type="button" onclick="cycleViewMode()">自适应</button>
                 <button class="reset-btn" id="searchToggle" onclick="toggleSearch()">查题</button>
                 <button class="reset-btn" onclick="resetAll()">重置</button>
             </div>
@@ -8802,6 +8955,67 @@
         let lastCloudCheckMs = 0;
         let localEditSeq = 0;
 
+        const VIEW_MODE_KEY = 'lz_flash_view_mode_v1';
+        let viewMode = 'auto';
+
+        function loadViewMode() {
+            try {
+                const raw = localStorage.getItem(VIEW_MODE_KEY);
+                if (raw === 'auto' || raw === 'desktop' || raw === 'mobile') {
+                    viewMode = raw;
+                }
+            } catch (e) { }
+        }
+
+        function isEffectiveDesktop() {
+            if (viewMode === 'desktop') return true;
+            if (viewMode === 'mobile') return false;
+            const w = (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 400;
+            return w >= 820;
+        }
+
+        function applyViewMode() {
+            const desktop = isEffectiveDesktop();
+            if (document.body && document.body.classList) {
+                document.body.classList.toggle('is-desktop', desktop);
+                document.body.classList.toggle('is-mobile', !desktop);
+            }
+            const sw = document.getElementById('viewSwitch');
+            if (sw) {
+                sw.querySelectorAll('.view-opt').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.vmode === viewMode);
+                });
+            }
+            const cyc = document.getElementById('viewCycleBtn');
+            if (cyc) {
+                const labels = { auto: '自适应', desktop: '电脑版', mobile: '手机版' };
+                cyc.textContent = labels[viewMode] || '自适应';
+                cyc.classList.toggle('on', viewMode !== 'auto');
+            }
+        }
+
+        function setViewMode(mode) {
+            if (mode !== 'auto' && mode !== 'desktop' && mode !== 'mobile') return;
+            viewMode = mode;
+            try {
+                localStorage.setItem(VIEW_MODE_KEY, viewMode);
+            } catch (e) { }
+            applyViewMode();
+            setTimeout(updateMoreHint, 40);
+            const tips = {
+                auto: isEffectiveDesktop() ? '已切为自适应（当前按电脑宽屏显示）' : '已切为自适应（当前按手机窄屏显示）',
+                desktop: '已切换为电脑宽屏布局',
+                mobile: '已切换为手机竖屏布局'
+            };
+            toast(tips[viewMode]);
+        }
+
+        function cycleViewMode() {
+            const order = ['auto', 'desktop', 'mobile'];
+            const next = order[(order.indexOf(viewMode) + 1) % order.length];
+            setViewMode(next);
+        }
+
         /* ---------- 工具 ---------- */
         function esc(s) {
             return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -9235,14 +9449,16 @@
                 const basisHtml = item.law
                     ? '<details class="basis"><summary>法规依据</summary><p>' + esc(item.law) + '</p></details>'
                     : '';
+                const hasSide = !!(termsHtml || basisHtml);
                 card.innerHTML = tags +
-                    '<div class="body">' +
+                    '<div class="body' + (hasSide ? ' back-split' : '') + '">' +
+                    '<div class="back-main">' +
                     '<div class="q dim">' + esc(item.q) + '</div>' +
                     '<span class="a-label">答案</span>' +
                     '<div class="a-text">' + answerBack(item) + '</div>' +
                     '<div class="exp"><div class="exp-t">原理与通俗理解</div><p>' + escBold(item.e) + '</p></div>' +
-                    termsHtml +
-                    basisHtml +
+                    '</div>' +
+                    (hasSide ? '<div class="back-side">' + termsHtml + basisHtml + '</div>' : '') +
                     '</div>' +
                     '<div class="tap-hint"><span class="dot">●</span> 点卡片任意处翻回题目</div>';
             }
@@ -10236,6 +10452,8 @@
         });
 
         /* ---------- 启动 ---------- */
+        loadViewMode();
+        applyViewMode();
         loadSyncMeta();
         loadSession();
         loadNavState();
@@ -10249,7 +10467,10 @@
         renderCloudBar();
         syncFromCloudOnInit();
         document.getElementById('card').addEventListener('scroll', updateMoreHint, { passive: true });
-        window.addEventListener('resize', updateMoreHint);
+        window.addEventListener('resize', () => {
+            applyViewMode();
+            updateMoreHint();
+        });
     </script>
 </body>
 
