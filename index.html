@@ -9532,15 +9532,11 @@
             if (!val) return '';
             if (val.indexOf('@') > -1) return val;
             if (!/^[a-z0-9._-]+$/.test(val)) return '';
-            return val + '@lawyer.gwng.edu.cn';
+            return val + '@gwng.edu.cn';
         }
 
         function formatAccountDisplay(email) {
-            const s = String(email || '');
-            if (s.endsWith('@lawyer.gwng.edu.cn')) {
-                return s.slice(0, -'@lawyer.gwng.edu.cn'.length);
-            }
-            return s;
+            return String(email || '');
         }
 
         function formatAuthError(raw) {
