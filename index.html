@@ -1130,7 +1130,7 @@
                 <h3 id="authModalTitle">☁️ 跨设备云端同步</h3>
                 <button class="auth-close" type="button" aria-label="关闭" onclick="closeAuthModal()">×</button>
             </div>
-            <p class="auth-sub" id="authModalSub">使用个人邮箱登录（或首次注册），可把百问百答与业务一至五的「已掌握 / 未掌握」记录及当前题号加密保存至 Supabase 云端，在电脑与手机间无缝续学。</p>
+            <p class="auth-sub" id="authModalSub">使用账号或个人邮箱登录（或首次使用邮箱注册），可把百问百答与业务一至五的「已掌握 / 未掌握」记录及当前题号加密保存至 Supabase 云端，在电脑与手机间无缝续学。</p>
 
             <div class="auth-mode-tabs" id="authModeTabs">
                 <button class="auth-mode-tab active" data-mode="login" type="button" onclick="setAuthMode('login')">登录同步</button>
@@ -1157,8 +1157,8 @@
 
             <div id="authCredFields">
                 <div class="auth-field">
-                    <label for="authEmail">邮箱 Email</label>
-                    <input type="email" id="authEmail" placeholder="例如：name@example.com" autocomplete="email" inputmode="email" onkeydown="if(event.key==='Enter'){event.preventDefault();handleAuthSubmit();}">
+                    <label for="authEmail" id="authEmailLabel">账号或邮箱 Account / Email</label>
+                    <input type="text" id="authEmail" placeholder="输入账号（如 204271）或个人邮箱" autocomplete="username" onkeydown="if(event.key==='Enter'){event.preventDefault();handleAuthSubmit();}">
                 </div>
                 <div class="auth-field">
                     <label for="authPassword">密码 Password</label>
@@ -9527,11 +9527,27 @@
             el.textContent = text;
         }
 
+        function normalizeLoginEmail(raw) {
+            const val = String(raw || '').trim().toLowerCase();
+            if (!val) return '';
+            if (val.indexOf('@') > -1) return val;
+            if (!/^[a-z0-9._-]+$/.test(val)) return '';
+            return val + '@lawyer.gwng.edu.cn';
+        }
+
+        function formatAccountDisplay(email) {
+            const s = String(email || '');
+            if (s.endsWith('@lawyer.gwng.edu.cn')) {
+                return s.slice(0, -'@lawyer.gwng.edu.cn'.length);
+            }
+            return s;
+        }
+
         function formatAuthError(raw) {
             const msg = String(raw || '');
             const lower = msg.toLowerCase();
             if (lower.includes('invalid login credentials') || lower.includes('invalid_grant')) {
-                return '邮箱或密码错误，请核对后重试';
+                return '账号/邮箱或密码错误，请核对后重试';
             }
             if (lower.includes('email not confirmed')) {
                 return '该邮箱尚未完成验证，请先去邮箱点击确认链接';
@@ -9591,7 +9607,7 @@
                 const tikuCnt = Object.keys(readBankStore('tiku')).length;
                 if (infoEl) {
                     infoEl.innerHTML =
-                        '<div>当前账号：<strong>' + esc(cloudSession.email || cloudSession.user_id) + '</strong></div>' +
+                        '<div>当前账号：<strong>' + esc(formatAccountDisplay(cloudSession.email) || cloudSession.user_id) + '</strong></div>' +
                         '<div>本地已同步标记：百问百答 ' + bwdCnt + ' 题 · 业务一至五 ' + tikuCnt + ' 题</div>';
                 }
                 if (subEl) subEl.textContent = '已开启 Supabase 云端同步，可修改账号密码或安全退出登录。';
@@ -9604,12 +9620,16 @@
 
             if (confirmWrap) confirmWrap.style.display = mode === 'signup' ? 'block' : 'none';
             if (forgotWrap) forgotWrap.style.display = mode === 'login' ? 'flex' : 'none';
+            const emLabel = document.getElementById('authEmailLabel');
+            const emInput = document.getElementById('authEmail');
+            if (emLabel) emLabel.textContent = mode === 'signup' ? '个人邮箱 Email' : '账号或邮箱 Account / Email';
+            if (emInput) emInput.placeholder = mode === 'signup' ? '例如：name@example.com（需收验证邮件）' : '输入账号（如 204271）或个人邮箱';
             if (pwdInput) pwdInput.setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
             if (submitBtn) submitBtn.textContent = mode === 'signup' ? '注册账号' : '登录并同步';
             if (subEl) {
                 subEl.textContent = mode === 'signup'
-                    ? '输入个人邮箱并设置至少 6 位密码，即可开启计算机与手机之间的云端同步。'
-                    : '登录同一 Supabase 账号，在电脑与手机之间自动同步「已掌握 / 未掌握」记录与当前题号。';
+                    ? '输入可收件的个人邮箱并设置至少 6 位密码，点击确认邮件后即可开启跨设备同步。'
+                    : '输入专用账号或已注册邮箱登录，在电脑与手机之间自动同步「已掌握 / 未掌握」记录与当前题号。';
             }
         }
 
@@ -9896,7 +9916,7 @@
             const emailEl = document.getElementById('authEmail');
             const email = ((emailEl && emailEl.value) || '').trim();
             if (!email || !email.includes('@')) {
-                setAuthMsg('请先输入您注册时使用的邮箱地址，再点击忘记密码', 'error');
+                setAuthMsg('忘记密码仅支持已注册的真实邮箱；快捷账号请先登录后在「账号」中改密', 'info');
                 return;
             }
             setAuthMsg('正在发送密码重置邮件...', 'info');
@@ -9958,10 +9978,13 @@
                     return;
                 }
 
-                const email = ((document.getElementById('authEmail').value) || '').trim();
+                const rawAccount = ((document.getElementById('authEmail').value) || '').trim();
                 const password = (document.getElementById('authPassword').value) || '';
-                if (!email || !email.includes('@')) {
-                    setAuthMsg('请输入有效的邮箱地址', 'error');
+                const email = authModalMode === 'signup'
+                    ? (rawAccount.includes('@') ? rawAccount.toLowerCase() : '')
+                    : normalizeLoginEmail(rawAccount);
+                if (!email) {
+                    setAuthMsg(authModalMode === 'signup' ? '注册新账号请输入有效的个人邮箱（需接收验证邮件）' : '请输入有效的账号或邮箱地址', 'error');
                     return;
                 }
                 if (!password || password.length < 6) {
