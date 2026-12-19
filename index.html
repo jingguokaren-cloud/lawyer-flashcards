@@ -1053,22 +1053,22 @@
             line-height: 1.6;
         }
 
-        .back-main {
+        .back-qa {
             display: flex;
             flex-direction: column;
             min-width: 0;
         }
 
-        .back-side {
+        .back-study {
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-top: 10px;
+            margin-top: 14px;
             min-width: 0;
         }
 
-        .back-side .terms,
-        .back-side .basis {
+        .back-study > .exp,
+        .back-study > .terms {
             margin-top: 0;
         }
 
@@ -1112,13 +1112,29 @@
         @media (min-width: 720px) {
             body.is-desktop .body.back-split {
                 display: grid;
-                grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-                gap: 22px;
+                grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+                grid-template-rows: auto 1fr;
+                column-gap: 24px;
+                row-gap: 12px;
                 align-items: start;
             }
 
-            body.is-desktop .back-side {
+            body.is-desktop .back-qa {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            body.is-desktop .body.back-split > .basis {
+                grid-column: 1;
+                grid-row: 2;
                 margin-top: 0;
+            }
+
+            body.is-desktop .back-study {
+                grid-column: 2;
+                grid-row: 1 / span 2;
+                margin-top: 0;
+                gap: 12px;
             }
 
             body.is-desktop .actions {
@@ -9449,16 +9465,18 @@
                 const basisHtml = item.law
                     ? '<details class="basis"><summary>法规依据</summary><p>' + esc(item.law) + '</p></details>'
                     : '';
-                const hasSide = !!(termsHtml || basisHtml);
                 card.innerHTML = tags +
-                    '<div class="body' + (hasSide ? ' back-split' : '') + '">' +
-                    '<div class="back-main">' +
+                    '<div class="body back-split">' +
+                    '<div class="back-qa">' +
                     '<div class="q dim">' + esc(item.q) + '</div>' +
                     '<span class="a-label">答案</span>' +
                     '<div class="a-text">' + answerBack(item) + '</div>' +
-                    '<div class="exp"><div class="exp-t">原理与通俗理解</div><p>' + escBold(item.e) + '</p></div>' +
                     '</div>' +
-                    (hasSide ? '<div class="back-side">' + termsHtml + basisHtml + '</div>' : '') +
+                    '<div class="back-study">' +
+                    '<div class="exp"><div class="exp-t">原理与通俗理解</div><p>' + escBold(item.e) + '</p></div>' +
+                    termsHtml +
+                    '</div>' +
+                    basisHtml +
                     '</div>' +
                     '<div class="tap-hint"><span class="dot">●</span> 点卡片任意处翻回题目</div>';
             }
